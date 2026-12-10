@@ -1,0 +1,162 @@
+<mxfile host="app.diagrams.net">
+  <diagram id="lr4" name="ЛР4 - Хранилище">
+    <mxGraphModel dx="1950" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1950" pageHeight="960" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+
+        <!-- AWS Cloud -->
+        <mxCell id="cloud" value="AWS Cloud" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_aws_cloud_alt;strokeColor=#232F3E;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#232F3E;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="130" y="40" width="1540" height="700" as="geometry"/>
+        </mxCell>
+        <!-- Region -->
+        <mxCell id="region" value="Регион eu-central-1" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_region;strokeColor=#00A4A6;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#00A4A6;dashed=1;" vertex="1" parent="1">
+          <mxGeometry x="340" y="80" width="1300" height="620" as="geometry"/>
+        </mxCell>
+        <!-- VPC -->
+        <mxCell id="vpc" value="VPC 10.X.0.0/16" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_vpc;strokeColor=#8C4FFF;fillColor=none;verticalAlign=top;align=left;spacingLeft=30;fontColor=#8C4FFF;dashed=0;" vertex="1" parent="1">
+          <mxGeometry x="510" y="170" width="560" height="480" as="geometry"/>
+        </mxCell>
+
+        <!-- Subnets -->
+        <mxCell id="pubA" value="public-a 10.X.0.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="230" width="240" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="pubB" value="public-b 10.X.1.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#7AA116;fillColor=#F2F6E8;verticalAlign=top;align=left;spacingLeft=30;fontColor=#248814;dashed=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="810" y="230" width="240" height="210" as="geometry"/>
+        </mxCell>
+        <mxCell id="privA" value="private-a 10.X.10.0/24" style="shape=mxgraph.aws4.group;grIcon=mxgraph.aws4.group_security_group;grStroke=0;strokeColor=#00A4A6;fillColor=#E6F6F7;verticalAlign=top;align=left;spacingLeft=30;fontColor=#147EBA;dashed=0;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="540" y="470" width="240" height="160" as="geometry"/>
+        </mxCell>
+
+        <!-- Security groups -->
+        <mxCell id="webSg" value="web-sg" style="rounded=0;strokeColor=#DD344C;fillColor=none;verticalAlign=top;align=left;spacingLeft=6;fontColor=#DD344C;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="270" width="190" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="bastionSg" value="bastion-sg" style="rounded=0;strokeColor=#DD344C;fillColor=none;verticalAlign=top;align=left;spacingLeft=6;fontColor=#DD344C;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="835" y="270" width="190" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="dbSg" value="db-sg" style="rounded=0;strokeColor=#DD344C;fillColor=none;verticalAlign=top;align=left;spacingLeft=6;fontColor=#DD344C;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="565" y="500" width="190" height="110" as="geometry"/>
+        </mxCell>
+
+        <!-- Instances -->
+        <mxCell id="app" value="app-server&#10;Часть 2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="635" y="290" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="bastion" value="bastion" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="905" y="290" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="db" value="db-server&#10;PostgreSQL 16" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#F78E04;gradientDirection=north;fillColor=#D05C17;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.ec2;" vertex="1" parent="1">
+          <mxGeometry x="635" y="520" width="50" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- Internet Gateway -->
+        <mxCell id="igw" value="Internet Gateway" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#8C4FFF;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.internet_gateway;" vertex="1" parent="1">
+          <mxGeometry x="490" y="330" width="40" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- S3 (вне VPC, внутри региона) -->
+        <mxCell id="s3" value="Amazon S3&#10;timecapsule-dev-uploads-&lt;nickname&gt;&#10;префикс uploads/&#10;версионирование&#10;политика бакета: только HTTPS" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientColor=#60A337;gradientDirection=north;fillColor=#277116;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=10;shape=mxgraph.aws4.resourceIcon;resIcon=mxgraph.aws4.s3;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="190" width="60" height="60" as="geometry"/>
+        </mxCell>
+
+        <!-- IAM-роль -->
+        <mxCell id="iam" value="IAM-роль&#10;timecapsule-dev-app-role&#10;права только на uploads/&#10;Часть 2" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#DD344C;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=10;shape=mxgraph.aws4.role;" vertex="1" parent="1">
+          <mxGeometry x="1200" y="400" width="60" height="40" as="geometry"/>
+        </mxCell>
+
+        <!-- Внешние акторы -->
+        <mxCell id="users" value="Пользователи" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.users;" vertex="1" parent="1">
+          <mxGeometry x="30" y="260" width="50" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="me" value="Ваш компьютер" style="sketch=0;outlineConnect=0;fontColor=#232F3E;fillColor=#232F3E;strokeColor=none;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=11;shape=mxgraph.aws4.user;" vertex="1" parent="1">
+          <mxGeometry x="30" y="560" width="50" height="50" as="geometry"/>
+        </mxCell>
+
+        <!-- ===== Стрелки ===== -->
+
+        <!-- Скачивание вложений браузером по подписанному URL -->
+        <mxCell id="e_signed" value="GET по подписанному URL, HTTPS (Часть 2)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#1F5FBF;fontColor=#1F5FBF;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="users" target="s3">
+          <mxGeometry relative="1" as="geometry" x="0.4">
+            <Array as="points">
+              <mxPoint x="55" y="150"/>
+              <mxPoint x="1230" y="150"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Запросы приложения к S3: PutObject, DeleteObject -->
+        <mxCell id="e_put" value="PutObject, DeleteObject, HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;strokeWidth=2;strokeColor=#277116;fontColor=#277116;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="app" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="795" y="315"/>
+              <mxPoint x="795" y="455"/>
+              <mxPoint x="1090" y="455"/>
+              <mxPoint x="1090" y="220"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Профиль экземпляра: IAM-роль -> app-server -->
+        <mxCell id="e_role" value="профиль экземпляра" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;dashed=1;endArrow=block;endFill=1;strokeColor=#DD344C;fontColor=#DD344C;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.5;entryX=0.85;entryY=1;" edge="1" parent="1" source="iam" target="app">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="678" y="420"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Пользователи -> IGW -->
+        <!-- IGW -> app-server -->
+        <mxCell id="e_igw_app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="igw" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- app-server -> db-server -->
+        <mxCell id="e_db" value="5432" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.3;exitY=1;entryX=0.3;entryY=0;" edge="1" parent="1" source="app" target="db">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Админ-доступ: компьютер -> IGW -> bastion -> app-server -->
+        <mxCell id="e_me_igw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;dashed=1;endArrow=block;endFill=1;exitX=1;exitY=0.5;entryX=0.5;entryY=1;" edge="1" parent="1" source="me" target="igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="510" y="585"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ssh" value="SSH 22 только с вашего IP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;dashed=1;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.2;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="igw" target="bastion">
+          <mxGeometry relative="1" as="geometry" x="0.3">
+            <Array as="points">
+              <mxPoint x="498" y="200"/>
+              <mxPoint x="930" y="200"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_bastion_app" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;dashed=1;endArrow=block;endFill=1;exitX=0;exitY=0.8;entryX=1;entryY=0.8;" edge="1" parent="1" source="bastion" target="app">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+
+        <!-- Ваш компьютер -> S3 (консоль и CLI) -->
+        <mxCell id="e_cli" value="консоль и AWS CLI, HTTPS (Часть 1)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=0.5;exitY=1;entryX=1;entryY=0.5;" edge="1" parent="1" source="me" target="s3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="55" y="675"/>
+              <mxPoint x="1300" y="675"/>
+              <mxPoint x="1300" y="220"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <!-- Легенда и подпись -->
+        <!-- CloudFront (глобальный сервис, вне региона) --><mxCell id="cf" value="Amazon CloudFront&#10;HTTPS 443, сертификат ACM&#10;(us-east-1)&#10;редирект HTTP → HTTPS" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientDirection=north;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=10;shape=mxgraph.aws4.resourceIcon;gradientColor=#945DF2;fillColor=#5A30B5;resIcon=mxgraph.aws4.cloudfront;" vertex="1" parent="1"><mxGeometry x="200" y="320" width="60" height="60" as="geometry"/></mxCell><!-- Cognito User Pool (вне VPC, внутри региона) --><mxCell id="cognito" value="Amazon Cognito User Pool&#10;timecapsule-dev-users&#10;App client + Hosted UI (домен)&#10;провайдер: Google" style="sketch=0;outlineConnect=0;fontColor=#232F3E;gradientDirection=north;strokeColor=#ffffff;dashed=0;verticalLabelPosition=bottom;verticalAlign=top;align=center;html=0;fontSize=10;shape=mxgraph.aws4.resourceIcon;gradientColor=#F54749;fillColor=#C7131F;resIcon=mxgraph.aws4.cognito;" vertex="1" parent="1"><mxGeometry x="1480" y="300" width="60" height="60" as="geometry"/></mxCell><!-- Google - внешний провайдер удостоверений --><mxCell id="google" value="Google&#10;OAuth 2.0 / OpenID Connect&#10;(внешний IdP, OAuth client&#10;в Google Cloud Console)" style="rounded=1;whiteSpace=wrap;html=0;fillColor=#FFFFFF;strokeColor=#4285F4;strokeWidth=2;fontColor=#202124;fontSize=10;" vertex="1" parent="1"><mxGeometry x="1720" y="290" width="180" height="80" as="geometry"/></mxCell><!-- Описание потока входа --><mxCell id="flow" value="Поток входа (Authorization Code):&#10;1) браузер → Hosted UI Cognito → кнопка «Войти через Google»&#10;2) Google аутентифицирует пользователя и возвращает его в Cognito (/oauth2/idpresponse)&#10;3) Cognito перенаправляет браузер на https://&lt;домен CloudFront&gt;/callback?code=...&#10;4) app-server обменивает code на ID/access-токены (/oauth2/token) и проверяет подпись JWT по JWKS" style="text;html=0;align=left;verticalAlign=top;fontSize=11;fontColor=#333333;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="160" y="780" width="760" height="100" as="geometry"/></mxCell><!-- ===== Новые стрелки ===== --><!-- Пользователи -> CloudFront --><mxCell id="e_https" value="HTTPS 443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#5A30B5;fontColor=#5A30B5;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="users" target="cf"><mxGeometry relative="1" as="geometry"/></mxCell><!-- CloudFront -> IGW -> app-server --><mxCell id="e_origin" value="HTTP 80 (origin)" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cf" target="igw"><mxGeometry relative="1" as="geometry"/></mxCell><!-- Пользователи -> Cognito Hosted UI --><mxCell id="e_login" value="вход: Hosted UI Cognito, HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;strokeColor=#C7131F;fontColor=#C7131F;exitX=0.2;exitY=0;entryX=0.5;entryY=0;" edge="1" parent="1" source="users" target="cognito"><mxGeometry relative="1" as="geometry" x="-0.3"><Array as="points"><mxPoint x="40" y="115"/><mxPoint x="1510" y="115"/></Array></mxGeometry></mxCell><!-- app-server -> Cognito --><mxCell id="e_token" value="code → токены,&#10;проверка JWT (JWKS),&#10;HTTPS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeColor=#C7131F;fontColor=#C7131F;exitX=0.5;exitY=0;entryX=0;entryY=0.5;" edge="1" parent="1" source="app" target="cognito"><mxGeometry relative="1" as="geometry" x="0.75"><Array as="points"><mxPoint x="660" y="132"/><mxPoint x="1400" y="132"/><mxPoint x="1400" y="330"/></Array></mxGeometry></mxCell><!-- Cognito <-> Google --><mxCell id="e_fed" value="федерация OIDC&#10;client ID + secret" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=0;endArrow=block;endFill=1;fontSize=11;labelBackgroundColor=#FFFFFF;strokeWidth=2;startArrow=block;startFill=1;strokeColor=#4285F4;fontColor=#4285F4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="cognito" target="google"><mxGeometry relative="1" as="geometry"/></mxCell><mxCell id="legend" value="- - -  пунктир: административный доступ и связь роли с экземпляром" style="text;html=0;align=left;verticalAlign=middle;fontSize=11;fontColor=#555555;" vertex="1" parent="1">
+          <mxGeometry x="160" y="750" width="520" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="caption" value="Рисунок 4.1. Хранилище с HTTPS через CloudFront и входом через Amazon Cognito (Google)" style="text;html=0;align=center;verticalAlign=middle;fontSize=12;fontStyle=2;" vertex="1" parent="1">
+          <mxGeometry x="560" y="900" width="760" height="24" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
